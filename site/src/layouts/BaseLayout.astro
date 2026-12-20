@@ -1,19 +1,25 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
 
 interface Props { title?: string; description?: string }
 const { title = 'Travel', description = 'ORIZ Travel: tools and guides for trips, routes, visas, currency and budgets.' } = Astro.props;
-const nav = [
-  { label: 'Travel', href: '/travel/' },
-  { label: 'All tools', href: '/tools/' },
-];
+// Header nav: the section home, then its pages. Everything else goes under "More tools".
+const nav = [{ label: 'Travel', href: '/travel/' }];
+const tools = [{ label: 'All tools', href: '/tools/' }];
+// Pages are built at "/" and served under /travel/ (no Astro base), so the kit needs the served path.
+const prefix = (process.env.ORIZ_PATH_PREFIX ?? 'travel').replace(/^\/+|\/+$/g, '');
+const currentPath = `${prefix ? `/${prefix}` : ''}${Astro.url.pathname}`;
 ---
 
-<Base title={title} description={description} siteName="ORIZ Travel" siteUrl="https://oriz.in" jsonLd={[]}>
-  <Header slot="header" name="ORIZ Travel" homeHref="/travel/" section="Travel" nav={nav} />
+<PageFrame
+  title={title}
+  description={description}
+  siteName="ORIZ Travel"
+  siteUrl="https://oriz.in"
+  jsonLd={[]}
+  header={{ name: 'ORIZ Travel', homeHref: '/travel/', section: 'Travel', nav, tools, currentPath }}
+  footer={{ name: 'ORIZ Travel', blurb: 'Trips, routes, visas, currency and budgets for ORIZ.', sectionTitle: 'Travel', links: nav, toolsTitle: 'More tools', tools }}
+>
   <slot />
-  <Footer slot="footer" name="ORIZ Travel" blurb="Trips, routes, visas, currency and budgets for ORIZ." sectionTitle="Travel" links={nav} toolsTitle="Travel" tools={[]} more={[]} credit="MIT open source." />
-</Base>
+</PageFrame>
