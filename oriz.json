@@ -6,11 +6,5 @@
   "description": "Travel category for ORIZ. Coming soon.",
   "status": "live",
   "icon": "folder",
-  "items": [
-    {
-      "name": ".gitkeep",
-      "path": "/travel/.gitkeep/",
-      "status": "planned"
-    }
-  ]
+  "items": []
 }

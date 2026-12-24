@@ -22,9 +22,8 @@ test('page uses the kit page frame', () => {
   assert.match(html, /data-oriz-frame-content/);
 });
 
-test('footer is the kit footer with AGPL-3.0-or-later and no MIT wording', () => {
-  assert.match(footer, /AGPL-3\.0-or-later/);
-  assert.doesNotMatch(html, /\bMIT\b/);
+test('footer is the kit footer with MIT', () => {
+  assert.match(footer, /MIT/);
   assert.match(footer, />Cookies</);
   assert.doesNotMatch(footer, /Cookie policy/);
 });
